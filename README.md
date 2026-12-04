@@ -35,30 +35,62 @@ Sora, Veo, your own photos). The studio does the slow, error-prone part.
 Claude Code skills: `/setup` · `/research-niche` · `/make-video` · `/publish` ·
 `/make-short` · `/weekly-report` · `/go-live`
 
-## First video in 10 minutes
+## Your first video (no coding needed)
 
-You need Python 3.10+, ffmpeg, and [Claude Code](https://claude.com/claude-code).
-No API keys for this part.
+You don't need to know how to code. Claude installs everything and runs the commands;
+you just answer its questions. No API keys are needed for your first video.
+
+**1. Get Claude Code.** Install the [Claude desktop app](https://claude.ai/download) and
+open its **Code** tab (or use [Claude Code](https://claude.com/claude-code) in a terminal).
+It needs a paid Claude plan.
+
+**2. Download this studio.** On this page, click the green **Code** button →
+**Download ZIP**, and unzip it somewhere easy, like your Desktop.
+
+**3. Open the folder in Claude Code** (choose the unzipped `ambient-youtube-studio` folder).
+
+**4. Copy this message and send it to Claude:**
+
+```text
+Set up Ambient YouTube Studio for me. I don't know how to code, so please run every
+command yourself and explain each step in simple words. Install what is missing
+(Python, ffmpeg and the requirements), asking me before you install anything on my
+computer. Then create the folder scenes/my-first-video and tell me what to put in it.
+When I say the files are in, make a 60-second preview and open it for me.
+```
+
+**5. Add your scenes.** When Claude asks, put **3 or more images** (or short video clips,
+from any tool: Midjourney, ChatGPT, Kling, your own photos) and **one music file** (mp3)
+into `scenes/my-first-video/`. Name them `01`, `02`, `03`... in the order you want them.
+Then tell Claude "they're in".
+
+**6. Watch the preview.** If you like it, say *"make the full 1-hour 4K version"*.
+That takes about 20 minutes.
+
+That's your first video. When you want research and automatic uploading, type `/setup`:
+Claude walks you through the free keys, one step at a time (about 30 minutes, once).
+
+No scenes yet? Ask Claude *"write me 8 scene prompts for a [your theme] video"* and paste
+them into your image or video tool.
+
+<details>
+<summary>Prefer the terminal? The same thing by hand</summary>
+
+You need Python 3.10+ and ffmpeg.
 
 ```bash
 git clone https://github.com/Baghestani-Shaghayegh/ambient-youtube-studio.git
 cd ambient-youtube-studio
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-```
-
-Put 3 or more images (or short clips) and one mp3 into `scenes/my-first-video/`, then:
-
-```bash
+# put 3+ images/clips and one mp3 in scenes/my-first-video/, then:
 python execution/assemble_slideshow.py --folder scenes/my-first-video --preview 60
 ```
 
-That's a 60-second preview in `.tmp/final/`. Happy with it? Open the folder in Claude Code
-and say `/make-video my-first-video`, or run without `--preview` and with
-`--duration 3600` for the full hour.
+The preview lands in `.tmp/final/`. For the full hour run it again without `--preview`
+and with `--duration 3600`. Setup details: [docs/setup.md](docs/setup.md).
 
-Then `/setup` walks you through the keys for research and uploading
-([docs/setup.md](docs/setup.md), ~30 min once).
+</details>
 
 ## Make it yours
 
