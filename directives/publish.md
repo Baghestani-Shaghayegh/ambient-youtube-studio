@@ -76,7 +76,8 @@ for the user.
      the long video → Save. It is the only link to the long video that Shorts viewers see.
 
    Don't try to automate Studio with a browser: the *Trim & cut* "+" sits directly above
-   the *End screen* "+", and one mistimed click cut 18 minutes out of a published video.
+   the *End screen* "+", and one mistimed click created an 18-minute cut on a published
+   video (caught before saving).
 
 5. **Log and report.** The uploader logs to `memory/upload_history.md`. Report: title,
    URL, scheduled time, Shorts and their times, and the two manual steps with Studio links.

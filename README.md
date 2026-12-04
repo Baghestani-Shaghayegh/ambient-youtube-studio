@@ -135,7 +135,7 @@ rainy-café lofi channel". A complete filled-in example is in
 [docs/lessons-learned.md](docs/lessons-learned.md) is the most useful page here even if
 you never run the code: why 4K uploads look better even from smaller sources, why the
 footage decides the loop and not the fade, why Shorts bring viewers but not subscribers,
-and the one click in YouTube Studio that cut 18 minutes out of a live video.
+and the one click in YouTube Studio that nearly cut 18 minutes out of a published video.
 
 ## How it works
 
