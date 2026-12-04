@@ -1,0 +1,75 @@
+# ── Secrets & credentials ────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+*.pem
+*.key
+
+# OAuth tokens — ALL of them, including renamed/expired copies
+token*.json
+token*.json.*
+*.expired*
+kakao_token.json
+ig_token*.json
+
+# Your channel's data: memory/ keeps only its templates in git
+memory/*
+!memory/README.md
+!memory/channel_strategy.md
+
+# Your scenes and music (big, and yours)
+scenes/*
+!scenes/README.md
+
+# Claude Code: personal permissions/allowlist stay local; hooks + skills are shared
+.claude/settings.local.json
+
+# ── Big / regenerated stuff ──────────────────────────────────────────────────
+# Intermediate files (renders, clips, thumbnails; can be tens of GB)
+.tmp/
+# Cached audio arrays from the loop scorer (~112 MB)
+pcm/
+*.npy
+
+# Media files anywhere outside assets/ (GitHub rejects files over 100 MB)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+
+# Images (thumbnails, badges, frames) — kept local only
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.heic
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── OS / Editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

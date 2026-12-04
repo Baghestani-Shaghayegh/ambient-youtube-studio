@@ -1,0 +1,80 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  EXAMPLE: the settings of the space-ambient channel this studio was built for.
+#  To start from it: copy this file and the two .md/.txt files next to it into
+#  channel/, then change the name, channel_id and competitors to your own.
+# ─────────────────────────────────────────────────────────────────────────────
+
+channel:
+  name: "My Ambient Channel"          # shown in descriptions, intros, captions
+  channel_id: ""                      # UC... — YouTube Studio > Settings > Channel > Advanced
+  niche: "space ambient music with slow cosmic visuals, for sleep, study and relaxation"
+  intro_name: ""                      # big text in the video intro; blank = name in capitals
+  intro_tagline: "AMBIENT · DEEP SPACE · SLEEP"
+
+# When new videos go live. Times are UTC. Check YouTube Studio > Analytics >
+# Audience > "When your viewers are on YouTube" and publish just before the busy block.
+schedule:
+  long_weekdays: [mon, sat]           # long videos
+  long_hour_utc: 13
+  short_weekdays: [mon, tue, wed, thu, fri, sat, sun]   # one companion Short a day
+  short_hour_utc: 13
+  shorts_per_video: 3                 # Shorts cut from each long video
+
+upload:
+  # Uploads below this height are refused. YouTube gives 4K uploads a much better
+  # encoder (VP9/AV1, higher bitrate), so they look better even to 1080p viewers.
+  # The assembly scripts upscale to 2160 by default. Set 1080 to allow HD uploads.
+  min_height: 2160
+
+# Text that goes on YouTube.
+metadata:
+  description_template: channel/description_template.txt   # {hook} {channel} {duration_words}
+  style_guide: channel/metadata_style.md                     # how titles/hooks are written
+  short_titles: channel/short_titles.txt                     # hand-written Shorts titles
+  short_hashtags: "#spaceambient #sleepmusic #studymusic #deepspace #ambientmusic"
+  short_tags: ["4k space", "space ambient", "sleep music", "study music", "focus music",
+               "deep space", "ambient music", "space music", "relaxing music", "cosmic"]
+  # Lines that must always be appended to one video's description (credits, licences).
+  # Key = YouTube video id.
+  description_extra_lines: {}
+  #   abc123XYZ: "Visualization: NASA/... This video is not endorsed by NASA."
+
+# Who you compare yourself with. Find channel ids with execution/youtube_channel_research.py.
+research:
+  search_queries:
+    - "space ambient music"
+    - "deep space ambient"
+    - "cosmic ambient music for sleep"
+    - "space music 4k"
+  competitors:                        # name: channel_id — used by weekly reports + teardowns
+    VIATMOS: "UCi0C7tOvioiAFWozysY7NyQ"
+    Celestial Ambience: "UCstsO2Wf4sCWjauPZs35tlQ"
+    Cosmic Echo: "UC3FAo1ffxl_gZPebp_zIZvA"
+    Astral Ambience: "UCQs7jM5OpW_Ns2ZWZxnxPMw"
+    AMBIENT CIVILIZATION: "UCv-AVtfmRtwL_0SeYAdW9CA"
+    Obsiverse: "UCXhgXyno3BrmxOdIPqHDvnQ"
+  subreddits: ["ambientmusic", "space", "sleep", "NewTubers", "SmallYTChannel", "lofi"]
+
+# Optional: Instagram Reels made from your Shorts (see directives/instagram.md).
+instagram:
+  post_hour_utc: 12                   # one Reel a day at this hour
+  hashtags: "#spaceambient #sleepmusic #ambientmusic #relaxing #studymusic"
+  caption: "{title} 🌌\n\nfrom the full {hours}-hour version on YouTube — {channel}\n\n{hashtags}"
+  # A short line shown over the first seconds of each Reel. Style A asks for a send,
+  # style B for a save; they alternate so you can compare them.
+  share_lines:
+    A: ["send this to someone who can't sleep",
+        "for the friend who needs a quiet minute",
+        "send to someone who studies late"]
+    B: ["save this for tonight",
+        "save for the next sleepless night",
+        "save this for your next study session"]
+
+# Fonts for intros and Reel text. "auto" tries common serif fonts on macOS, Linux
+# and Windows. Or give a path to any .ttf/.otf/.ttc file.
+fonts:
+  serif: auto
+
+# Optional: get a message when an upload fails or a job finishes.
+# Fill one in .env: SLACK_WEBHOOK_URL, NTFY_TOPIC, TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID,
+# or run execution/kakao_setup.py for KakaoTalk. All configured ones are used.

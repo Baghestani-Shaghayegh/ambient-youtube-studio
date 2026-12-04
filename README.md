@@ -1,0 +1,139 @@
+# Ambient YouTube Studio
+
+**Turn a folder of scenes and one music track into a seamless 4K ambient video, then
+schedule it on YouTube with title, thumbnail, playlist and Shorts, by talking to Claude Code.**
+
+Built for running a real sleep / study / ambient music channel, and kept after months of
+weekly uploads. Bring scenes from any tool you like (Midjourney, ChatGPT, Kling, Runway,
+Sora, Veo, your own photos). The studio does the slow, error-prone part.
+
+```
+ scenes/frozen-lake/          you: "/make-video frozen-lake"
+   01.png 02.png 03.mp4  ──►  seamless 60-min 4K render + 3 thumbnail candidates
+   04.png music.mp3
+                              you: "/publish"
+                         ──►  Claude-written title (you approve) → private upload
+                              scheduled for your next slot → playlist → 3 Shorts,
+                              one a day → (optional) Instagram Reels
+
+ every Monday            ──►  "/weekly-report": your numbers, competitors' breakout
+                              videos, one thing to try next week, sent to your phone
+```
+
+## What's inside
+
+| | |
+|---|---|
+| 🎬 **Video assembly** | stills and clips mixed, slow zoom/pan on stills, crossfades, a loop with no visible seam, any length, 4K by default. A loop scorer tells you which clips will jump *before* you render. |
+| 🖼 **Thumbnails** | picks the best frames from the source, checks brightness and size, adds a 4K badge. |
+| ✍️ **Metadata** | Claude writes titles, hooks and tags in *your* channel's style (`channel/metadata_style.md`). |
+| 📤 **Publishing** | quality gate (refuses non-4K, no audio, bad thumbnail) → upload → schedule → playlist → companion Shorts that autoloop. |
+| 🔍 **Research** | finds the channels *rising* in your niche (not just the big ones), tears down their videos, tracks them weekly. |
+| 🧠 **Memory** | Claude keeps your strategy, upload history and weekly reports in `memory/`, so it knows your channel. |
+| 📡 **Extras (optional)** | 8-hour live streams from a laptop, Instagram Reels queue, AI clip generation, alerts to ntfy / Telegram / Slack / KakaoTalk. |
+
+Claude Code skills: `/setup` · `/research-niche` · `/make-video` · `/publish` ·
+`/make-short` · `/weekly-report` · `/go-live`
+
+## First video in 10 minutes
+
+You need Python 3.10+, ffmpeg, and [Claude Code](https://claude.com/claude-code).
+No API keys for this part.
+
+```bash
+git clone https://github.com/Baghestani-Shaghayegh/ambient-youtube-studio.git
+cd ambient-youtube-studio
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Put 3 or more images (or short clips) and one mp3 into `scenes/my-first-video/`, then:
+
+```bash
+python execution/assemble_slideshow.py --folder scenes/my-first-video --preview 60
+```
+
+That's a 60-second preview in `.tmp/final/`. Happy with it? Open the folder in Claude Code
+and say `/make-video my-first-video`, or run without `--preview` and with
+`--duration 3600` for the full hour.
+
+Then `/setup` walks you through the keys for research and uploading
+([docs/setup.md](docs/setup.md), ~30 min once).
+
+## Make it yours
+
+Everything about your channel is in **`channel/`**, not in the code:
+
+- `channel.yaml`: name, niche, upload days and hour, competitors, hashtags, font
+- `metadata_style.md`: how your titles and tags should read
+- `description_template.txt`: the description every video gets
+- `short_titles.txt`: titles for Shorts
+
+They start neutral: no competitors, no niche. `/research-niche` finds the channels
+growing in *your* niche and fills them in with you, or ask Claude "set this up for a
+rainy-café lofi channel". A complete filled-in example is in
+[examples/space-ambient/channel/](examples/space-ambient/channel/).
+
+## What it costs
+
+| | |
+|---|---|
+| YouTube API | free (10,000 units/day; an upload uses ~1,600) |
+| Claude API (titles, reports) | cents per video |
+| Scenes | your tool of choice. Stills with slow motion: free. Generated clips: roughly $1-2 per video for 8 short clips at late-2026 API prices |
+| Music | your own or licensed. Make sure you may monetize it |
+| Disk | a 1-hour 4K render is ~3.5 GB |
+
+## Honest notes
+
+- **This won't make a channel succeed on its own.** It removes the hours of rendering and
+  uploading so you can spend them on what matters: the scenes, the music, the titles.
+  In our niche about 1 in 4 new channels passed 1,000 subscribers.
+  [examples/space-ambient/](examples/space-ambient/) has the research behind that number.
+- **YouTube's inauthentic-content policy** (July 2025) targets mass-produced, near-identical
+  videos. Automate the work, not the sameness: vary themes, scenes and music, and mark
+  realistic AI scenes as *altered or synthetic* in Studio. See
+  [docs/lessons-learned.md](docs/lessons-learned.md#policy).
+- Two things have no API and stay manual (2 minutes per video): the end screen and each
+  Short's *related video*. `/publish` gives you direct links.
+- Tested on macOS and Linux. Windows should work (Python + ffmpeg) but is less tested.
+
+## Learn from our mistakes
+
+[docs/lessons-learned.md](docs/lessons-learned.md) is the most useful page here even if
+you never run the code: why 4K uploads look better even from smaller sources, why the
+footage decides the loop and not the fade, why Shorts bring viewers but not subscribers,
+and the one click in YouTube Studio that cut 18 minutes out of a live video.
+
+## How it works
+
+Three layers, so an AI can run a real pipeline reliably:
+
+```
+directives/   what to do: plain-English SOPs, one per job          ← you can edit these
+Claude Code   decides: reads the SOP, runs scripts, checks results, asks you
+execution/    does: ~40 deterministic Python scripts (ffmpeg, YouTube API)
+```
+
+Claude improves the directives as it learns (API limits, edge cases), so the studio gets
+better the more you use it. Works with other coding agents too: `AGENTS.md` and `GEMINI.md`
+hold the same instructions.
+
+```
+channel/      your channel's identity and settings
+scenes/       your scenes + music, one folder per video   (not in git)
+memory/       your strategy, history, reports             (not in git)
+.tmp/         renders and intermediates, safe to delete   (not in git)
+docs/         setup, lessons learned
+examples/     a full worked niche research
+privacy-page/ templates for the Google OAuth app (keeps uploads working past 7 days)
+```
+
+## Contributing
+
+Issues and PRs welcome, especially: other niches' `channel/` setups, Windows fixes, and
+new lessons with the numbers behind them.
+
+## License
+
+MIT. Your videos, scenes and music are yours.
