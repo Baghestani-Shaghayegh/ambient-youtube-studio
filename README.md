@@ -52,11 +52,11 @@ It needs a paid Claude plan.
 **4. Copy this message and send it to Claude:**
 
 ```text
-Set up Ambient YouTube Studio for me. I don't know how to code, so please run every
-command yourself and explain each step in simple words. Install what is missing
-(Python, ffmpeg and the requirements), asking me before you install anything on my
-computer. Then create the folder scenes/my-first-video and tell me what to put in it.
-When I say the files are in, make a 60-second preview and open it for me.
+Set up Ambient YouTube Studio on my computer and help me make my first video.
+Run the commands for me and explain each step in plain words. Install what is
+missing (Python, ffmpeg and the requirements) and ask me before installing anything.
+Then create the folder scenes/my-first-video and tell me what to put in it. When I
+say the files are in, make a 60-second preview and open it for me.
 ```
 
 **5. Add your scenes.** When Claude asks, put **3 or more images** (or short video clips,
