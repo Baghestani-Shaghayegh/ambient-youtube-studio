@@ -9,7 +9,7 @@ Sora, Veo, your own photos). The studio does the slow, error-prone part.
 
 [![A video made with this studio: click to watch on YouTube](https://img.youtube.com/vi/erp_XcvRxEA/maxresdefault.jpg)](https://youtu.be/erp_XcvRxEA)
 
-<sub>▶ A video made with this studio. Click to watch it on YouTube.</sub>
+<sub>▶ A video made with this studio. Click to watch it on YouTube. · [View the channel](https://www.youtube.com/@veilastra?sub_confirmation=1)</sub>
 
 ```
  scenes/frozen-lake/          you: "/make-video frozen-lake"
