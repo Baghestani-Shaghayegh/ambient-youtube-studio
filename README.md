@@ -44,10 +44,14 @@ you just answer its questions. No API keys are needed for your first video.
 open its **Code** tab (or use [Claude Code](https://claude.com/claude-code) in a terminal).
 It needs a paid Claude plan.
 
-**2. Download this studio.** On this page, click the green **Code** button →
-**Download ZIP**, and unzip it somewhere easy, like your Desktop.
+**2. Download this studio.** Open the
+[latest release](https://github.com/Baghestani-Shaghayegh/ambient-youtube-studio/releases/latest),
+scroll to **Assets** and click **Source code (zip)**. Unzip it somewhere easy, like your
+Desktop. A release is a tested version, so start there. (Want the newest, untested
+changes instead? On this page, click the green **Code** button → **Download ZIP**.)
 
-**3. Open the folder in Claude Code** (choose the unzipped `ambient-youtube-studio` folder).
+**3. Open the folder in Claude Code** (choose the unzipped folder; from a release it is
+named with the version, like `ambient-youtube-studio-1.0.0`).
 
 **4. Copy this message and send it to Claude:**
 
@@ -81,6 +85,7 @@ You need Python 3.10+ and ffmpeg.
 ```bash
 git clone https://github.com/Baghestani-Shaghayegh/ambient-youtube-studio.git
 cd ambient-youtube-studio
+git checkout "$(git describe --tags --abbrev=0)"   # optional: the latest release
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 # put 3+ images/clips and one mp3 in scenes/my-first-video/, then:
@@ -161,10 +166,21 @@ examples/     a full worked niche research
 privacy-page/ templates for the Google OAuth app (keeps uploads working past 7 days)
 ```
 
+## Updating
+
+When a new version comes out (watch the repo → **Custom → Releases** to get an email),
+download the new release and copy your own folders into it: `channel/`, `memory/`,
+`scenes/` and your `.env`, `credentials.json` and `token_*.json`. Nothing else in the
+folder is yours. If a release says it added settings to `channel/channel.yaml`, copy those
+new lines into yours. If you used `git clone`, run `git pull` instead (if it refuses because
+you edited `channel/`, run `git stash`, `git pull`, `git stash pop`). What changed in each version is on the
+[releases page](https://github.com/Baghestani-Shaghayegh/ambient-youtube-studio/releases).
+
 ## Contributing
 
 Issues and PRs welcome, especially: other niches' `channel/` setups, Windows fixes, and
-new lessons with the numbers behind them.
+new lessons with the numbers behind them. Maintainers: how to publish a version is in
+[docs/releasing.md](docs/releasing.md).
 
 ## License
 
