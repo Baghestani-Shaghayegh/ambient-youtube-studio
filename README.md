@@ -7,6 +7,10 @@ Built for running a real sleep / study / ambient music channel, and kept after m
 weekly uploads. Bring scenes from any tool you like (Midjourney, ChatGPT, Kling, Runway,
 Sora, Veo, your own photos). The studio does the slow, error-prone part.
 
+[![A video made with this studio: click to watch on YouTube](https://img.youtube.com/vi/erp_XcvRxEA/maxresdefault.jpg)](https://youtu.be/erp_XcvRxEA)
+
+<sub>▶ A video made with this studio. Click to watch it on YouTube.</sub>
+
 ```
  scenes/frozen-lake/          you: "/make-video frozen-lake"
    01.png 02.png 03.mp4  ──►  seamless 60-min 4K render + 3 thumbnail candidates
